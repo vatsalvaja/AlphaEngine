@@ -1,0 +1,11 @@
+{
+  "note": "Candle data is generated deterministically at runtime via mock/generate.ts. This file serves as a schema reference.",
+  "schema": {
+    "time": "unix seconds",
+    "open": "number",
+    "high": "number",
+    "low": "number",
+    "close": "number",
+    "volume": "number"
+  }
+}

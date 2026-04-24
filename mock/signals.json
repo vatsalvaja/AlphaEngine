@@ -1,0 +1,15 @@
+{
+  "note": "Signal data is generated deterministically at runtime via mock/generate.ts. This file serves as a schema reference.",
+  "schema": {
+    "id": "string",
+    "symbol": "string",
+    "side": "BUY|SELL",
+    "entry": "number",
+    "sl": "number",
+    "target": "number",
+    "confidence": "number 0-100",
+    "timestamp": "unix ms",
+    "strategy": "string",
+    "status": "ACTIVE|TRIGGERED|EXPIRED"
+  }
+}

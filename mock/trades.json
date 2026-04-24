@@ -1,0 +1,16 @@
+{
+  "note": "Trade data is generated deterministically at runtime via mock/generate.ts. This file serves as a schema reference.",
+  "schema": {
+    "id": "string",
+    "symbol": "string",
+    "side": "BUY|SELL",
+    "qty": "number",
+    "entry": "number",
+    "exit": "number|null",
+    "pnl": "number",
+    "status": "OPEN|CLOSED",
+    "openedAt": "unix ms",
+    "closedAt": "unix ms|null",
+    "product": "MIS|CNC"
+  }
+}
