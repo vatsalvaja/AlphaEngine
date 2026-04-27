@@ -1,7 +1,8 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { useAdminAuth } from "@/hooks/use-admin-auth";
@@ -11,14 +12,24 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 
+export const dynamic = "force-dynamic";
+
 export default function AdminLoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/admin/dashboard";
   const { hydrated, isAuthenticated, login } = useAdminAuth();
   const [email, setEmail] = useState(ADMIN_EMAIL);
   const [password, setPassword] = useState(ADMIN_PASSWORD);
   const [submitting, setSubmitting] = useState(false);
+  const [nextPath, setNextPath] = useState("/admin/dashboard");
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const next = new URLSearchParams(window.location.search).get("next");
+    setNextPath(next && next.startsWith("/admin") ? next : "/admin/dashboard");
+  }, []);
 
   useEffect(() => {
     if (hydrated && isAuthenticated) {
@@ -40,7 +51,7 @@ export default function AdminLoginPage() {
     }
 
     toast.success("Welcome back", { description: "Opening the admin dashboard." });
-    router.replace(next.startsWith("/admin") ? next : "/admin/dashboard");
+    router.replace(nextPath);
   }
 
   return (
